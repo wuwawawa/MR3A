@@ -69,7 +69,10 @@
         {
             "name": "每周逆袭悬赏",
             "entry": "每周逆袭悬赏entry",
-            "option": ["选择要打的逆袭boss"],
+            "option": [
+                "选择要打的逆袭boss",
+                "不抢显示队伍已满的悬赏"
+            ],
             "group": [
                 "限时活动"
             ],
@@ -89,7 +92,7 @@
         {
             "name": "藏宝图",
             "entry": "藏宝图entry",
-            "description": "<span style=\"color:deepskyblue;font-size:15px\">未编写停止逻辑，请刷取够后自行停止</span>",
+            "description": "<span style=\"color:deepskyblue;font-size:15px\">未编写停止逻辑，请刷取够后自行停止，地区页面只刷神品且效率更高</span>",
             "option": [
                 "刷取位置"
             ],
@@ -105,6 +108,32 @@
                 "每日清自己的藏宝图",
                 "每日清完每日次数"
             ],
+            "group": [
+                "限时活动"
+            ]
+        },
+        {
+            "name": "情报模拟战",
+            "entry": "情报模拟战entry",
+            "option": [
+                "情报模拟战运行方式"
+            ],
+            "group": [
+                "限时活动"
+            ],
+            "description": "完成每日任务：随机选卡；一直刷：忍村五虎 + 老板娘。"
+        },
+        {
+            "name": "决胜狭路",
+            "entry": "决胜狭路entry",
+            "group": [
+                "限时活动"
+            ],
+            "description": "<span style=\"color:deepskyblue;font-size:15px\">不建议使用体验忍者，较差的设备有概率误点勾玉接力</span>"
+        },
+        {
+            "name": "须弥幻境",
+            "entry": "须弥幻境entry",
             "group": [
                 "限时活动"
             ]
@@ -581,6 +610,33 @@
                             "enable": false
                         }
                     }
+                }
+            ]
+        },
+        "不抢显示队伍已满的悬赏": {
+            "type": "switch",
+            "label": "不抢显示队伍已满的悬赏",
+            "description": "开启后：识别到「队伍人数已满」时视为队伍不可加入，直接刷新抢下一个悬赏。关闭后：保持默认行为，不跳过已满队伍。",
+            "default_case": "No",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "开启",
+                    "pipeline_override": {
+                        "每周逆袭悬赏队伍已解散": {
+                            "expected": [
+                                "已经开始战斗",
+                                "队伍已经解散",
+                                "房间已关闭",
+                                "队伍人数已满"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "关闭",
+                    "pipeline_override": {}
                 }
             ]
         },
@@ -1261,6 +1317,42 @@
                             "attach": {
                                 "凡品雷王山": true
                             }
+                        }
+                    }
+                }
+            ]
+        },
+        "情报模拟战运行方式": {
+            "type": "select",
+            "label": "运行方式",
+            "default_case": "完成每日任务",
+            "cases": [
+                {
+                    "name": "完成每日任务",
+                    "pipeline_override": {
+                        "情报模拟战一直刷": {
+                            "enabled": false
+                        },
+                        "情报模拟战点击卡牌": {
+                            "expected": [
+                                "老板娘",
+                                "忍村5虎",
+                                "上场"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "一直刷",
+                    "pipeline_override": {
+                        "情报模拟战一直刷": {
+                            "enabled": true
+                        },
+                        "情报模拟战点击卡牌": {
+                            "expected": [
+                                "老板娘",
+                                "忍村5虎"
+                            ]
                         }
                     }
                 }
